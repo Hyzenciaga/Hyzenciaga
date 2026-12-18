@@ -1,6 +1,10 @@
 <p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/Hyzenciaga/Hyzenciaga@4f7883b8bb494a9b90627007b16caf45c8a5b993/art/Butterfly-Dream.mp4" title="Play Butterfly Dream · 夢蝶 (00:28, stereo)">
+  <a id="dream" href="https://cdn.jsdelivr.net/gh/Hyzenciaga/Hyzenciaga@4f7883b8bb494a9b90627007b16caf45c8a5b993/art/Butterfly-Dream.mp4" title="Play Butterfly Dream · 夢蝶 (00:28, stereo)">
     <picture>
+      <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="art/nocturne-mobile-still.webp">
+      <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="art/paper-mobile-still.webp">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/nocturne-mobile.webp">
+      <source media="(max-width: 600px)" srcset="art/paper-mobile.webp">
       <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="art/nocturne-still.webp">
       <source media="(prefers-reduced-motion: reduce)" srcset="art/paper-still.webp">
       <source media="(prefers-color-scheme: dark)" srcset="art/nocturne.webp">
@@ -12,6 +16,8 @@
 <p align="center">
   <a href="https://cdn.jsdelivr.net/gh/Hyzenciaga/Hyzenciaga@4f7883b8bb494a9b90627007b16caf45c8a5b993/art/Butterfly-Dream.mp3" title="Listen to the original score">
     <picture>
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/score-mobile-dark.svg">
+      <source media="(max-width: 600px)" srcset="art/score-mobile.svg">
       <source media="(prefers-color-scheme: dark)" srcset="art/score-dark.svg">
       <img src="art/score.svg" width="100%" alt="Listen to the original stereo score · 00:28">
     </picture>
@@ -23,7 +29,9 @@
 
 https://github.com/user-attachments/assets/70d73c1c-c45f-4982-92fa-0f5c29606d36
 
-**夢蝶**　 *Butterfly Dream*　 ·　 932,884 particles　 ·　 672 frames　 ·　 24 fps
+**夢蝶**　*Butterfly Dream*　 ·　 00:28
+
+932,884 particles · 672 frames · 24 fps
 
 [Film · MP4](art/Butterfly-Dream.mp4?raw=true)　 [Score · MP3](art/Butterfly-Dream.mp3?raw=true)
 
@@ -32,6 +40,15 @@ https://github.com/user-attachments/assets/70d73c1c-c45f-4982-92fa-0f5c29606d36
 <details>
 <summary>GitHub activity · 活动记录</summary>
 
-[1 Jan – 17 Dec 2026](https://github.com/Hyzenciaga?tab=overview&from=2026-01-01&to=2026-12-17)　 ·　 **190** contributions　 ·　 **36** active days　 ·　 **35** on 10 June
+[1 Jan – 17 Dec 2026](https://github.com/Hyzenciaga?tab=overview&from=2026-01-01&to=2026-12-17) · One mark per contribution
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/months-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="art/months-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="art/months-dark.svg">
+  <img width="100%" src="art/months.svg" alt="Public GitHub contributions by month through 17 December 2026. Jan 3, Feb 15, Mar 0, Apr 4, May 54, Jun 46, Jul 25, Aug 4, Sep 9, Oct 2, Nov 2, Dec 26.">
+</picture>
+
+**190** contributions · **36** active days · **35** on 10 June
 
 </details>

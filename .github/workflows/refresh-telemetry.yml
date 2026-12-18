@@ -1,8 +1,8 @@
-name: Refresh Inference Telemetry
+name: Refresh Liquid Glass Telemetry
 
 on:
   schedule:
-    - cron: "15 18 * * *" # Daily 03:15 JST (UTC+9)
+    - cron: "15 18 * * *" # Daily 03:15 JST
   workflow_dispatch:
 
 permissions:
@@ -20,13 +20,13 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Fetch live GitHub GraphQL telemetry & regenerate SVG artboards
+      - name: Sync live signals & visitor count into Liquid Glass capsule
         env:
           GH_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
         run: |
           python3 - << 'PY'
-          import json, os, urllib.request
+          import json, os, re, urllib.request
           from datetime import datetime, timezone, timedelta
 
           token = os.environ["GH_TOKEN"]
@@ -42,20 +42,7 @@ jobs:
                 contributionCalendar {
                   totalContributions
                   weeks {
-                    contributionDays {
-                      contributionCount
-                    }
-                  }
-                }
-              }
-              repositories(first: 50, ownerAffiliations: OWNER, privacy: PUBLIC) {
-                totalCount
-                nodes {
-                  languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-                    edges {
-                      size
-                      node { name }
-                    }
+                    contributionDays { contributionCount }
                   }
                 }
               }
@@ -68,7 +55,7 @@ jobs:
               headers={
                   "Authorization": f"Bearer {token}",
                   "Content-Type": "application/json",
-                  "User-Agent": "hyzenciaga-telemetry-sync",
+                  "User-Agent": "hyzenciaga-glass-sync",
               },
           )
           with urllib.request.urlopen(req, timeout=30) as resp:
@@ -77,38 +64,45 @@ jobs:
           u = payload["data"]["user"]
           cc = u["contributionsCollection"]
           cal = cc["contributionCalendar"]
-          langs = {}
-          for node in u["repositories"]["nodes"]:
-              for edge in node["languages"]["edges"]:
-                  name = edge["node"]["name"]
-                  langs[name] = langs.get(name, 0) + edge["size"]
 
-          jst = timezone(timedelta(hours=9))
           snap_path = "scripts/telemetry_snapshot.json"
           prev = json.load(open(snap_path)) if os.path.exists(snap_path) else {}
+          visitors = prev.get("visitors", 126)
+          try:
+              h_req = urllib.request.Request(
+                  f"https://hits.sh/github.com/{user}/{user}.svg?extraCount=124",
+                  headers={"User-Agent": "Mozilla/5.0"},
+              )
+              with urllib.request.urlopen(h_req, timeout=15) as hr:
+                  svg_txt = hr.read().decode("utf-8", errors="ignore")
+                  m = re.search(r'aria-label="[^"]*:\s*([0-9]+)"', svg_txt)
+                  if m:
+                      visitors = max(visitors, int(m.group(1)))
+          except Exception:
+              pass
+
+          jst = timezone(timedelta(hours=9))
           snap = {
               "updated_at": datetime.now(jst).isoformat(timespec="seconds"),
               "total_contributions": cal["totalContributions"],
               "commits": cc["totalCommitContributions"],
               "prs": cc["totalPullRequestContributions"],
               "private_runs": max(cc.get("restrictedContributionsCount", 0), prev.get("private_runs", 0)),
-              "public_repos": u["repositories"]["totalCount"],
+              "visitors": visitors,
               "since": u["createdAt"][:7].replace("-", "."),
-              "languages": langs,
               "weeks": [[d["contributionCount"] for d in w["contributionDays"]] for w in cal["weeks"]],
           }
           with open(snap_path, "w") as fp:
               json.dump(snap, fp, indent=2)
-          print("Updated snapshot:", snap["total_contributions"], "contributions")
           PY
           python3 scripts/generate_assets.py
 
-      - name: Commit updated telemetry artboards
+      - name: Commit updated Liquid Glass SVGs
         run: |
           if [[ -n "$(git status --porcelain assets/ scripts/telemetry_snapshot.json)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/telemetry-dark.svg assets/telemetry-light.svg scripts/telemetry_snapshot.json
-            git commit -m "chore(telemetry): sync daily inference seismograph [skip ci]"
+            git add assets/pulse-dark.svg assets/pulse-light.svg scripts/telemetry_snapshot.json
+            git commit -m "chore(pulse): sync daily liquid glass telemetry [skip ci]"
             git push
           fi

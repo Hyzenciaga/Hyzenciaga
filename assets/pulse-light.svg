@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 112" width="1080" height="112">
+  <defs>
+    <style>
+      .mono { font-family: 'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace; }
+      .serif { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
+      @keyframes wave {
+        0%, 100% { transform: scaleY(0.35); opacity: 0.42; }
+        50% { transform: scaleY(1.0); opacity: 0.92; }
+      }
+      @keyframes breathe {
+        0%, 100% { opacity: 0.95; r: 2.6; }
+        50% { opacity: 0.35; r: 4.0; }
+      }
+    </style>
+    <linearGradient id="glassBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFE" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#EDF2F9" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="fresnelRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="68%" stop-color="#CBD5E1" stop-opacity="0.45"/>
+      <stop offset="90%" stop-color="#F472B6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="2 0" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="softDrop" x="-10%" y="-25%" width="120%" height="165%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+    <clipPath id="pillClip">
+      <rect x="170" y="25" width="740" height="62" rx="31"/>
+    </clipPath>
+  </defs>
+
+  <!-- Floating Liquid Glass Capsule (vast transparent margins on left & right) -->
+  <g filter="url(#softDrop)">
+    <rect x="170" y="25" width="740" height="62" rx="31" fill="url(#glassBody)"/>
+  </g>
+  <g clip-path="url(#pillClip)">
+    <rect x="170" y="25" width="740" height="62" fill="url(#shimmer)"/>
+    <!-- Top specular meniscus gleam -->
+    <path d="M 194 26.5 L 886 26.5" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.95" stroke-linecap="round"/>
+  </g>
+  <rect x="170" y="25" width="740" height="62" rx="31" fill="none" stroke="url(#fresnelRim)" stroke-width="1.15"/>
+
+  <!-- ZONE 1: Ambient Sound Filaments -->
+  <rect x="206.0" y="48.6" width="2.0" height="14.8" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.10s ease-in-out -0.00s infinite;"/><rect x="211.6" y="47.8" width="2.0" height="16.4" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.32s ease-in-out -0.09s infinite;"/><rect x="217.2" y="46.8" width="2.0" height="18.4" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.54s ease-in-out -0.18s infinite;"/><rect x="222.8" y="45.8" width="2.0" height="20.5" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.76s ease-in-out -0.27s infinite;"/><rect x="228.4" y="44.8" width="2.0" height="22.5" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.98s ease-in-out -0.36s infinite;"/><rect x="234.0" y="43.9" width="2.0" height="24.1" rx="1" fill="#0EA5E9" opacity="0.85" style="transform-box:fill-box;transform-origin:center;animation:wave 1.10s ease-in-out -0.45s infinite;"/><rect x="239.6" y="43.3" width="2.0" height="25.3" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.32s ease-in-out -0.54s infinite;"/><rect x="245.2" y="43.0" width="2.0" height="25.9" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.54s ease-in-out -0.63s infinite;"/><rect x="250.8" y="43.0" width="2.0" height="25.9" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.76s ease-in-out -0.72s infinite;"/><rect x="256.4" y="43.3" width="2.0" height="25.3" rx="1" fill="#0EA5E9" opacity="0.85" style="transform-box:fill-box;transform-origin:center;animation:wave 1.98s ease-in-out -0.81s infinite;"/><rect x="262.0" y="43.9" width="2.0" height="24.1" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.10s ease-in-out -0.90s infinite;"/><rect x="267.6" y="44.8" width="2.0" height="22.5" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.32s ease-in-out -0.99s infinite;"/><rect x="273.2" y="45.8" width="2.0" height="20.5" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.54s ease-in-out -1.08s infinite;"/><rect x="278.8" y="46.8" width="2.0" height="18.4" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.76s ease-in-out -0.07s infinite;"/><rect x="284.4" y="47.8" width="2.0" height="16.4" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.98s ease-in-out -0.16s infinite;"/><rect x="290.0" y="48.6" width="2.0" height="14.8" rx="1" fill="#12151C" opacity="0.62" style="transform-box:fill-box;transform-origin:center;animation:wave 1.10s ease-in-out -0.25s infinite;"/>
+  <text x="308" y="60" class="mono" fill="#12151C" font-size="10.5" letter-spacing="1.6">120 bpm · sound ↗</text>
+
+  <line x1="432" y1="40" x2="432" y2="72" stroke="#DCE3EE" stroke-width="0.9"/>
+
+  <!-- ZONE 2: Minimalist Activity Horizon Curve -->
+  <path d="M 456.0,68.0 C 456.9,68.0 459.8,68.0 461.7,68.0 C 463.6,68.0 465.5,68.0 467.4,68.0 C 469.3,67.2 471.2,64.1 473.1,63.3 C 475.0,62.5 476.9,62.5 478.8,63.3 C 480.7,64.1 482.6,67.2 484.5,68.0 C 486.4,68.0 488.3,68.0 490.2,68.0 C 492.1,68.0 493.9,68.0 495.8,68.0 C 497.7,67.9 499.6,67.8 501.5,67.5 C 503.4,67.1 505.3,68.0 507.2,65.9 C 509.1,63.8 511.0,57.0 512.9,55.0 C 514.8,52.9 516.7,55.2 518.6,53.4 C 520.5,51.6 522.4,41.6 524.3,44.0 C 526.2,46.4 528.1,64.0 530.0,68.0 C 531.9,68.0 533.8,68.0 535.7,68.0 C 537.6,67.4 539.5,66.3 541.4,64.3 C 543.3,62.4 545.2,55.9 547.1,56.5 C 549.0,57.1 550.9,66.1 552.8,68.0 C 554.7,68.0 556.6,68.0 558.5,68.0 C 560.4,67.2 562.3,63.3 564.2,63.3 C 566.1,63.3 567.9,67.2 569.8,68.0 C 571.7,68.0 573.6,68.0 575.5,68.0 C 577.4,67.8 579.3,67.1 581.2,67.0 C 583.1,66.8 585.0,66.8 586.9,67.0 C 588.8,67.1 590.7,67.8 592.6,68.0 C 594.5,68.0 596.4,68.0 598.3,68.0 C 600.2,65.7 603.1,56.7 604.0,54.4" fill="none" stroke="#1E2430" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+  <circle cx="604.0" cy="54.4" r="2.8" fill="#0EA5E9" style="animation:breathe 3s ease-in-out infinite;"/>
+  <text x="618" y="60" class="mono" fill="#525B6B" font-size="10.5" letter-spacing="1.4">190 signals</text>
+
+  <line x1="714" y1="40" x2="714" y2="72" stroke="#DCE3EE" stroke-width="0.9"/>
+
+  <!-- ZONE 3: Quiet Coordinates & Live Synced Observers -->
+  <text x="806" y="60" text-anchor="middle" class="mono" fill="#8A93A4" font-size="10.2" letter-spacing="1.5">126 views · 35.67°N</text>
+</svg>

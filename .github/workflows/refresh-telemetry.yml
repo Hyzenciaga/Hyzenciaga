@@ -1,0 +1,114 @@
+name: Refresh Inference Telemetry
+
+on:
+  schedule:
+    - cron: "15 18 * * *" # Daily 03:15 JST (UTC+9)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch live GitHub GraphQL telemetry & regenerate SVG artboards
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          python3 - << 'PY'
+          import json, os, urllib.request
+          from datetime import datetime, timezone, timedelta
+
+          token = os.environ["GH_TOKEN"]
+          user = os.environ["GH_USER"]
+          query = """
+          query($login: String!) {
+            user(login: $login) {
+              createdAt
+              contributionsCollection {
+                totalCommitContributions
+                totalPullRequestContributions
+                restrictedContributionsCount
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays {
+                      contributionCount
+                    }
+                  }
+                }
+              }
+              repositories(first: 50, ownerAffiliations: OWNER, privacy: PUBLIC) {
+                totalCount
+                nodes {
+                  languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+                    edges {
+                      size
+                      node { name }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=json.dumps({"query": query, "variables": {"login": user}}).encode(),
+              headers={
+                  "Authorization": f"Bearer {token}",
+                  "Content-Type": "application/json",
+                  "User-Agent": "hyzenciaga-telemetry-sync",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              payload = json.loads(resp.read().decode())
+
+          u = payload["data"]["user"]
+          cc = u["contributionsCollection"]
+          cal = cc["contributionCalendar"]
+          langs = {}
+          for node in u["repositories"]["nodes"]:
+              for edge in node["languages"]["edges"]:
+                  name = edge["node"]["name"]
+                  langs[name] = langs.get(name, 0) + edge["size"]
+
+          jst = timezone(timedelta(hours=9))
+          snap_path = "scripts/telemetry_snapshot.json"
+          prev = json.load(open(snap_path)) if os.path.exists(snap_path) else {}
+          snap = {
+              "updated_at": datetime.now(jst).isoformat(timespec="seconds"),
+              "total_contributions": cal["totalContributions"],
+              "commits": cc["totalCommitContributions"],
+              "prs": cc["totalPullRequestContributions"],
+              "private_runs": max(cc.get("restrictedContributionsCount", 0), prev.get("private_runs", 0)),
+              "public_repos": u["repositories"]["totalCount"],
+              "since": u["createdAt"][:7].replace("-", "."),
+              "languages": langs,
+              "weeks": [[d["contributionCount"] for d in w["contributionDays"]] for w in cal["weeks"]],
+          }
+          with open(snap_path, "w") as fp:
+              json.dump(snap, fp, indent=2)
+          print("Updated snapshot:", snap["total_contributions"], "contributions")
+          PY
+          python3 scripts/generate_assets.py
+
+      - name: Commit updated telemetry artboards
+        run: |
+          if [[ -n "$(git status --porcelain assets/ scripts/telemetry_snapshot.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/telemetry-dark.svg assets/telemetry-light.svg scripts/telemetry_snapshot.json
+            git commit -m "chore(telemetry): sync daily inference seismograph [skip ci]"
+            git push
+          fi

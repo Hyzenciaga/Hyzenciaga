@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archive of Inference — Screening Room &amp; Sonic Deck | Steve Xu (@Hyzenciaga)</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0D0D0C;
+      --bg-elev: #151513;
+      --bg-panel: #111110;
+      --border: #272623;
+      --rule: #2E2C28;
+      --ink: #F2EFE9;
+      --sec: #A9A49B;
+      --muted: #6E6A62;
+      --accent: #D97757;
+      --brass: #C8A97E;
+      --sage: #7FA896;
+    }
+    :root[data-theme="light"] {
+      --bg: #FAF8F3;
+      --bg-elev: #F2EFE7;
+      --bg-panel: #F5F2EA;
+      --border: #DFDAD0;
+      --rule: #DAD4C8;
+      --ink: #141413;
+      --sec: #524E47;
+      --muted: #878176;
+      --accent: #C45A38;
+      --brass: #8C6D46;
+      --sage: #4A7864;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", sans-serif;
+      min-height: 100vh;
+      padding: 32px 20px 64px;
+      transition: background 0.35s cubic-bezier(0.2, 0, 0, 1), color 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", Georgia, serif; }
+    .mono { font-family: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; }
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 12px; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FAF8F3;
+      font-weight: 600;
+    }
+    .btn-primary:hover { opacity: 0.92; color: #FAF8F3; }
+    .hero-head {
+      padding: 32px 28px 24px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 8px var(--sage);
+    }
+    h1 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+    h1 em { color: var(--accent); font-style: italic; }
+    .video-stage {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg-panel);
+    }
+    video {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      background: #0D0D0C;
+    }
+    .transport {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .chapters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .deck-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (max-width: 820px) {
+      .deck-grid { grid-template-columns: 1fr; }
+    }
+    .deck-left {
+      padding: 28px;
+      border-right: 1px solid var(--rule);
+    }
+    .deck-right { padding: 28px; background: var(--bg-elev); }
+    canvas#scope {
+      width: 100%;
+      height: 148px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      margin: 16px 0;
+      display: block;
+    }
+    .stems {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stem-pad {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .stem-pad.active {
+      border-color: var(--accent);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .stem-pad .st-code { font-size: 10px; color: var(--muted); letter-spacing: 0.14em; }
+    .stem-pad.active .st-code { color: var(--accent); }
+    .stem-pad .st-name { font-size: 13.5px; color: var(--ink); font-weight: 600; margin-top: 4px; }
+    .slider-row { margin-top: 16px; }
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      letter-spacing: 0.13em;
+      color: var(--sec);
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .colophon {
+      padding: 18px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 10.5px;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar mono">
+      <span>ARCHIVE OF INFERENCE // SCREENING ROOM &amp; LIVE SYNTH</span>
+      <div class="topbar-actions">
+        <button class="btn" id="themeBtn">THEME: OBSIDIAN</button>
+        <a class="btn" href="https://github.com/Hyzenciaga">← BACK TO GITHUB PROFILE</a>
+      </div>
+    </header>
+
+    <section class="hero-head">
+      <div>
+        <div class="eyebrow mono"><span class="dot"></span> STEVE XU · 徐海翔 · TOKYO 35.6762°N 139.6503°E</div>
+        <h1 class="serif">Archive of <em>Inference</em></h1>
+      </div>
+      <p class="mono" style="font-size:11px; color:var(--sec); max-width:360px; line-height:1.6;">
+        24FPS DIRECTOR’S REEL &amp; 120 BPM GENERATIVE ELECTRONIC SCORE.<br/>
+        SYNTHESIZED IN PYTHON, CORETEXT &amp; WEBAUDIO.
+      </p>
+    </section>
+
+    <section class="video-stage">
+      <video id="film" src="./media/archive-of-inference.mp4" loop playsinline controls preload="auto"></video>
+      <div class="transport">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-primary" id="playFilmBtn">▶ PLAY FILM WITH STEREO SOUND</button>
+          <a class="btn" href="./media/tokyo-night-shift.mp3" download="Archive-of-Inference-SteveXu.mp3">↓ MP3 SCORE</a>
+        </div>
+        <div class="chapters">
+          <button class="btn" data-seek="0">01 FARADAY</button>
+          <button class="btn" data-seek="4">02 EVALUATION</button>
+          <button class="btn" data-seek="8">03 TOPOLOGY</button>
+          <button class="btn" data-seek="12">04 MULTITUDES</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="deck-grid">
+      <div class="deck-left">
+        <div class="eyebrow mono">INTERACTIVE TOKYO LISTENING BAR // LIVE WEBAUDIO SYNTHESIZER</div>
+        <h2 class="serif" style="font-size:24px; font-weight:400;">4-Stem Minimal Micro-House DJ Deck</h2>
+        <p style="font-size:13px; color:var(--sec); margin-top:6px;">
+          Real-time browser synthesis in F Minor 9 → A♭ Major 9 → D♭ Major 9 → C7alt. Toggle stems or sculpt the analog filter live.
+        </p>
+        <canvas id="scope" width="640" height="160"></canvas>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <button class="btn btn-primary" id="synthToggle">▶ START LIVE SYNTH DECK</button>
+          <span class="mono" id="chordReadout" style="font-size:11px; color:var(--brass); letter-spacing:0.12em;">STANDBY · Fm9</span>
+        </div>
+      </div>
+
+      <div class="deck-right">
+        <div class="mono" style="font-size:10.5px; letter-spacing:0.15em; color:var(--muted);">ACTIVE STEMS (CLICK TO MUTE / UNMUTE)</div>
+        <div class="stems">
+          <button class="stem-pad active" data-stem="drums">
+            <div class="st-code mono">STEM 01 · ON</div>
+            <div class="st-name">Micro-Kick &amp; Hats</div>
+          </button>
+          <button class="stem-pad active" data-stem="bass">
+            <div class="st-code mono">STEM 02 · ON</div>
+            <div class="st-name">Sidechain Sub-Bass</div>
+          </button>
+          <button class="stem-pad active" data-stem="rhodes">
+            <div class="st-code mono">STEM 03 · ON</div>
+            <div class="st-name">FM Rhodes Chords</div>
+          </button>
+          <button class="stem-pad active" data-stem="arp">
+            <div class="st-code mono">STEM 04 · ON</div>
+            <div class="st-name">Inference Arpeggio</div>
+          </button>
+        </div>
+
+        <div class="slider-row mono">
+          <label><span>TEMPO (BPM)</span><span id="bpmVal">120 BPM</span></label>
+          <input type="range" id="bpmSlider" min="104" max="136" value="120" />
+        </div>
+        <div class="slider-row mono">
+          <label><span>LOW-PASS FILTER CUTOFF</span><span id="cutVal">4800 HZ</span></label>
+          <input type="range" id="cutSlider" min="280" max="12000" value="4800" />
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon mono">
+      <span>© 2026 STEVE XU (徐海翔 · @HYZENCIAGA) · “I CONTAIN MULTITUDES.”</span>
+      <span>ENGINEER × DESIGNER × MAKER · TOKYO, JPN</span>
+    </footer>
+  </main>
+
+  <script>
+    // Theme Toggle
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      themeBtn.textContent = next === 'dark' ? 'THEME: OBSIDIAN' : 'THEME: PARCHMENT';
+    });
+
+    // Cinema Video Controls
+    const film = document.getElementById('film');
+    const playFilmBtn = document.getElementById('playFilmBtn');
+    playFilmBtn.addEventListener('click', () => {
+      if (synthRunning) stopSynth();
+      film.muted = false;
+      if (film.paused) {
+        film.play();
+        playFilmBtn.textContent = '❚❚ PAUSE LAUNCH FILM';
+      } else {
+        film.pause();
+        playFilmBtn.textContent = '▶ PLAY FILM WITH STEREO SOUND';
+      }
+    });
+    document.querySelectorAll('[data-seek]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        film.currentTime = Number(btn.dataset.seek);
+        film.muted = false;
+        film.play();
+        playFilmBtn.textContent = '❚❚ PAUSE LAUNCH FILM';
+      });
+    });
+
+    // Real-time WebAudio 4-Stem Tokyo Minimal Synth Engine
+    let actx = null, masterFilter = null, analyser = null;
+    let synthRunning = false, stepTimer = null, stepIndex = 0;
+    let bpm = 120;
+    const stems = { drums: true, bass: true, rhodes: true, arp: true };
+
+    const PROG = [
+      { name: 'Fm9 (I)', bass: 41, chord: [53, 60, 63, 67, 70] },
+      { name: 'A♭maj9 (III)', bass: 44, chord: [56, 63, 67, 70, 75] },
+      { name: 'D♭maj9#11 (VI)', bass: 37, chord: [53, 61, 65, 68, 72] },
+      { name: 'C7alt (V)', bass: 36, chord: [52, 58, 61, 64, 68] }
+    ];
+    const ARP_SEQ = [72, 75, 77, 79, 84, 79, 77, 75, 72, 70, 72, 75, 79, 82, 84, 79];
+    const m2f = m => 440 * Math.pow(2, (m - 69) / 12);
+
+    function initAudio() {
+      if (actx) return;
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      masterFilter = actx.createBiquadFilter();
+      masterFilter.type = 'lowpass';
+      masterFilter.frequency.value = Number(document.getElementById('cutSlider').value);
+      masterFilter.Q.value = 1.4;
+      analyser = actx.createAnalyser();
+      analyser.fftSize = 256;
+      masterFilter.connect(analyser);
+      analyser.connect(actx.destination);
+      drawScope();
+    }
+
+    function playKick(t) {
+      const osc = actx.createOscillator();
+      const g = actx.createGain();
+      osc.frequency.setValueAtTime(132, t);
+      osc.frequency.exponentialRampToValueAtTime(45, t + 0.11);
+      g.gain.setValueAtTime(0.42, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+      osc.connect(g); g.connect(masterFilter);
+      osc.start(t); osc.stop(t + 0.25);
+    }
+
+    function playHat(t, amp) {
+      const len = actx.sampleRate * 0.05;
+      const buf = actx.createBuffer(1, len, actx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
+      const src = actx.createBufferSource();
+      src.buffer = buf;
+      const hp = actx.createBiquadFilter();
+      hp.type = 'highpass'; hp.frequency.value = 6500;
+      const g = actx.createGain(); g.gain.value = amp;
+      src.connect(hp); hp.connect(g); g.connect(masterFilter);
+      src.start(t);
+    }
+
+    function playBass(t, midi, dur) {
+      const osc = actx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(m2f(midi), t);
+      const g = actx.createGain();
+      g.gain.setValueAtTime(0.04, t);
+      g.gain.linearRampToValueAtTime(0.24, t + dur * 0.45);
+      g.gain.exponentialRampToValueAtTime(0.01, t + dur * 0.96);
+      osc.connect(g); g.connect(masterFilter);
+      osc.start(t); osc.stop(t + dur);
+    }
+
+    function playRhodes(t, notes, dur) {
+      notes.forEach((n, idx) => {
+        const car = actx.createOscillator();
+        const mod = actx.createOscillator();
+        const modG = actx.createGain();
+        const g = actx.createGain();
+        const f = m2f(n);
+        car.frequency.value = f * (1 + (idx - 2) * 0.0008);
+        mod.frequency.value = f * 2;
+        modG.gain.setValueAtTime(f * 0.9, t);
+        modG.gain.exponentialRampToValueAtTime(1, t + 0.35);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.055, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.004, t + dur);
+        mod.connect(modG); modG.connect(car.frequency);
+        car.connect(g); g.connect(masterFilter);
+        mod.start(t); car.start(t);
+        mod.stop(t + dur + 0.05); car.stop(t + dur + 0.05);
+      });
+    }
+
+    function playArp(t, midi) {
+      const osc = actx.createOscillator();
+      const g = actx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(m2f(midi), t);
+      g.gain.setValueAtTime(0.08, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+      osc.connect(g); g.connect(masterFilter);
+      osc.start(t); osc.stop(t + 0.34);
+    }
+
+    function tick() {
+      if (!synthRunning) return;
+      const now = actx.currentTime + 0.02;
+      const sixteenth = (60 / bpm) / 4;
+      const bar = Math.floor(stepIndex / 16);
+      const prog = PROG[Math.floor(bar / 2) % PROG.length];
+      document.getElementById('chordReadout').textContent =
+        `LIVE · BAR ${(bar % 8) + 1}/8 · ${prog.name}`;
+
+      if (stems.drums) {
+        if (stepIndex % 4 === 0) playKick(now);
+        if (stepIndex % 4 === 2) playHat(now, 0.12);
+        if (stepIndex % 8 === 7) playHat(now, 0.05);
+      }
+      if (stems.bass && stepIndex % 4 === 0) {
+        playBass(now, prog.bass, sixteenth * 4);
+      }
+      if (stems.rhodes && stepIndex % 32 === 0) {
+        playRhodes(now, prog.chord, sixteenth * 31);
+      }
+      if (stems.arp && stepIndex % 2 === 0 && (stepIndex % 16 !== 6)) {
+        playArp(now, ARP_SEQ[(stepIndex / 2) % ARP_SEQ.length]);
+      }
+
+      stepIndex++;
+      stepTimer = setTimeout(tick, sixteenth * 1000);
+    }
+
+    function startSynth() {
+      film.pause();
+      playFilmBtn.textContent = '▶ PLAY FILM WITH STEREO SOUND';
+      initAudio();
+      if (actx.state === 'suspended') actx.resume();
+      synthRunning = true;
+      document.getElementById('synthToggle').textContent = '■ STOP LIVE SYNTH DECK';
+      tick();
+    }
+
+    function stopSynth() {
+      synthRunning = false;
+      clearTimeout(stepTimer);
+      document.getElementById('synthToggle').textContent = '▶ START LIVE SYNTH DECK';
+      document.getElementById('chordReadout').textContent = 'STANDBY · Fm9';
+    }
+
+    document.getElementById('synthToggle').addEventListener('click', () => {
+      synthRunning ? stopSynth() : startSynth();
+    });
+
+    document.querySelectorAll('.stem-pad').forEach(pad => {
+      pad.addEventListener('click', () => {
+        const k = pad.dataset.stem;
+        stems[k] = !stems[k];
+        pad.classList.toggle('active', stems[k]);
+        const codeEl = pad.querySelector('.st-code');
+        codeEl.textContent = codeEl.textContent.replace(/ON|MUTED/, stems[k] ? 'ON' : 'MUTED');
+      });
+    });
+
+    document.getElementById('bpmSlider').addEventListener('input', e => {
+      bpm = Number(e.target.value);
+      document.getElementById('bpmVal').textContent = `${bpm} BPM`;
+    });
+    document.getElementById('cutSlider').addEventListener('input', e => {
+      const hz = Number(e.target.value);
+      document.getElementById('cutVal').textContent = `${hz} HZ`;
+      if (masterFilter) masterFilter.frequency.setTargetAtTime(hz, actx.currentTime, 0.03);
+    });
+
+    function drawScope() {
+      const canvas = document.getElementById('scope');
+      const c = canvas.getContext('2d');
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      function frame() {
+        requestAnimationFrame(frame);
+        analyser.getByteFrequencyData(data);
+        c.clearRect(0, 0, canvas.width, canvas.height);
+        const barW = canvas.width / 64;
+        const accent = getComputedStyle(root).getPropertyValue('--accent').trim();
+        const brass = getComputedStyle(root).getPropertyValue('--brass').trim();
+        for (let i = 0; i < 64; i++) {
+          const v = data[i] / 255;
+          const h = Math.max(3, v * (canvas.height - 24));
+          c.fillStyle = i % 4 === 0 ? accent : brass;
+          c.globalAlpha = 0.35 + v * 0.65;
+          c.fillRect(i * barW + 2, canvas.height - h - 8, barW - 4, h);
+        }
+        c.globalAlpha = 1;
+      }
+      frame();
+    }
+  </script>
+</body>
+</html>

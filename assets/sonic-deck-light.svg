@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 236" width="1200" height="236">
+  <defs>
+    <style>
+    .serif { font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, 'Songti SC', 'Noto Serif CJK SC', Georgia, serif; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans', Arial, sans-serif; }
+    .mono { font-family: 'SF Mono', ui-monospace, 'JetBrains Mono', 'Menlo', 'Consolas', monospace; }
+    .ink { fill: #141413; }
+    .sec { fill: #524E47; }
+    .muted { fill: #878176; }
+    .accent { fill: #C45A38; }
+    .brass { fill: #8C6D46; }
+    .sage { fill: #4A7864; }
+    .caps { letter-spacing: 0.14em; text-transform: uppercase; }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.86); }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 320; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes dashFlowReverse {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 240; }
+    }
+    @keyframes slowBreath {
+      0%, 100% { opacity: 0.82; }
+      50% { opacity: 0.38; }
+    }
+    @keyframes scene1 {
+      0%, 30% { opacity: 1; transform: translateY(0px); }
+      33.33%, 96% { opacity: 0; transform: translateY(5px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes scene2 {
+      0%, 30% { opacity: 0; transform: translateY(5px); }
+      33.33%, 63.33% { opacity: 1; transform: translateY(0px); }
+      66.66%, 100% { opacity: 0; transform: translateY(5px); }
+    }
+    @keyframes scene3 {
+      0%, 63.33% { opacity: 0; transform: translateY(5px); }
+      66.66%, 96.66% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 0; transform: translateY(5px); }
+    }
+    @keyframes barEq {
+      0%, 100% { transform: scaleY(0.28); }
+      45% { transform: scaleY(1.0); }
+      72% { transform: scaleY(0.55); }
+    }
+    @keyframes scanSweep {
+      0% { transform: translateX(0px); opacity: 0; }
+      8% { opacity: 0.75; }
+      92% { opacity: 0.75; }
+      100% { transform: translateX(680px); opacity: 0; }
+    }
+    .beacon {
+      animation: pulseBeacon 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .flow-line {
+      stroke-dasharray: 8 14;
+      animation: dashFlow 9s linear infinite;
+    }
+    .flow-packet {
+      stroke-dasharray: 28 292;
+      animation: dashFlow 5.5s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+    .scene-a { animation: scene1 10.5s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    .scene-b { animation: scene2 10.5s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    .scene-c { animation: scene3 10.5s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    </style>
+    <linearGradient id="vinylSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1199" height="235" rx="14" fill="#FAF8F3" stroke="#DFDAD0" stroke-width="1"/>
+
+  <!-- Top Deck Strip -->
+  <text x="52" y="32" class="mono accent" font-size="10" font-weight="600" letter-spacing="1.8">SONIC ARCHIVE  //  TOKYO LISTENING BAR · 33⅓ RPM</text>
+  <text x="1148" y="32" text-anchor="end" class="mono muted" font-size="10" letter-spacing="1.5">STEREO · 48KHZ · FM RHODES / MICRO-HOUSE</text>
+  <line x1="36" y1="45" x2="1164" y2="45" stroke="#DAD4C8" stroke-width="0.8"/>
+
+  <!-- Platter Housing -->
+  <rect x="52" y="57" width="212" height="162" rx="10" fill="#F2EFE7" stroke="#DFDAD0" stroke-width="0.85"/>
+
+  <!-- Spinning Vinyl Record (SMIL 33.3 RPM feel) -->
+  <g transform="translate(152, 122)">
+    <g>
+      <circle cx="0" cy="0" r="72" fill="#1B1A18" stroke="#DAD4C8" stroke-width="1"/>
+      <circle cx="0" cy="0" r="27" fill="none" stroke="#33312E" stroke-width="0.8"/><circle cx="0" cy="0" r="31" fill="none" stroke="#33312E" stroke-width="0.8"/><circle cx="0" cy="0" r="35" fill="none" stroke="#33312E" stroke-width="0.8"/><circle cx="0" cy="0" r="39" fill="none" stroke="#33312E" stroke-width="0.8"/><circle cx="0" cy="0" r="43" fill="none" stroke="#33312E" stroke-width="0.8"/><circle cx="0" cy="0" r="47" fill="none" stroke="#33312E" stroke-width="0.8"/><circle cx="0" cy="0" r="51" fill="none" stroke="#33312E" stroke-width="0.8"/><circle cx="0" cy="0" r="55" fill="none" stroke="#33312E" stroke-width="0.8"/><circle cx="0" cy="0" r="59" fill="none" stroke="#33312E" stroke-width="0.8"/><circle cx="0" cy="0" r="63" fill="none" stroke="#33312E" stroke-width="0.8"/><circle cx="0" cy="0" r="67" fill="none" stroke="#33312E" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="72" fill="url(#vinylSheen)"/>
+      <!-- Record Label -->
+      <circle cx="0" cy="0" r="23" fill="#C45A38"/>
+      <circle cx="0" cy="0" r="18.5" fill="none" stroke="#FAF8F3" stroke-width="0.7" stroke-opacity="0.65"/>
+      <text x="0" y="-6" text-anchor="middle" class="mono" fill="#FAF8F3" font-size="6.5" font-weight="700" letter-spacing="1">HYZ-01</text>
+      <text x="0" y="12" text-anchor="middle" class="mono" fill="#FAF8F3" font-size="5.8" letter-spacing="0.8">120 BPM</text>
+      <circle cx="0" cy="0" r="3.2" fill="#FAF8F3"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6.5s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Precision Pivoted Tonearm -->
+  <g>
+    <circle cx="238" cy="76" r="9" fill="#F5F2EA" stroke="#B8B1A3" stroke-width="1.1"/>
+    <circle cx="238" cy="76" r="3.5" fill="#8C6D46"/>
+    <path d="M 238 76 L 216 142 L 198 154" fill="none" stroke="#8C6D46" stroke-width="2.0" stroke-linecap="round"/>
+    <rect x="192" y="151" width="9" height="5" rx="1" transform="rotate(-28 196 153)" fill="#C45A38"/>
+  </g>
+
+  <!-- CENTER: Track Metadata & Live 42-Band Spectrum Oscilloscope -->
+  <circle cx="298" cy="69" r="3.5" fill="#C45A38" class="beacon"/>
+  <text x="310" y="73" class="mono accent" font-size="10.5" font-weight="600" letter-spacing="1.6">NOW SPINNING · ORIGINAL GENERATIVE SCORE</text>
+
+  <text x="294" y="104" class="serif ink" font-size="27" font-weight="400">Archive of Inference <tspan font-style="italic" fill="#524E47">(Tokyo Night Shift)</tspan></text>
+  <text x="294" y="124" class="mono muted" font-size="10.5" letter-spacing="1.2">PROGRESSION: Fm9 → A♭maj9 → D♭maj9 → C7alt   ·   CURATED BY STEVE XU</text>
+
+  <!-- Spectrum Bars -->
+  <rect x="294.0" y="158.5" width="6.5" height="19.5" rx="2" fill="#C45A38" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 0.95s cubic-bezier(0.4, 0, 0.2, 1) -0.00s infinite;"/><rect x="306.8" y="152.3" width="6.5" height="25.7" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.11s cubic-bezier(0.4, 0, 0.2, 1) -0.07s infinite;"/><rect x="319.6" y="145.1" width="6.5" height="32.9" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.27s cubic-bezier(0.4, 0, 0.2, 1) -0.14s infinite;"/><rect x="332.4" y="138.1" width="6.5" height="39.9" rx="2" fill="#8C6D46" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.43s cubic-bezier(0.4, 0, 0.2, 1) -0.21s infinite;"/><rect x="345.2" y="132.5" width="6.5" height="45.5" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.59s cubic-bezier(0.4, 0, 0.2, 1) -0.28s infinite;"/><rect x="358.0" y="132.0" width="6.5" height="46.0" rx="2" fill="#C45A38" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.75s cubic-bezier(0.4, 0, 0.2, 1) -0.35s infinite;"/><rect x="370.8" y="132.0" width="6.5" height="46.0" rx="2" fill="#8C6D46" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.91s cubic-bezier(0.4, 0, 0.2, 1) -0.42s infinite;"/><rect x="383.6" y="132.2" width="6.5" height="45.8" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 0.95s cubic-bezier(0.4, 0, 0.2, 1) -0.49s infinite;"/><rect x="396.4" y="136.1" width="6.5" height="41.9" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.11s cubic-bezier(0.4, 0, 0.2, 1) -0.56s infinite;"/><rect x="409.2" y="139.8" width="6.5" height="38.2" rx="2" fill="#8C6D46" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.27s cubic-bezier(0.4, 0, 0.2, 1) -0.63s infinite;"/><rect x="422.0" y="142.1" width="6.5" height="35.9" rx="2" fill="#C45A38" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.43s cubic-bezier(0.4, 0, 0.2, 1) -0.70s infinite;"/><rect x="434.8" y="142.6" width="6.5" height="35.4" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.59s cubic-bezier(0.4, 0, 0.2, 1) -0.77s infinite;"/><rect x="447.6" y="141.3" width="6.5" height="36.7" rx="2" fill="#8C6D46" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.75s cubic-bezier(0.4, 0, 0.2, 1) -0.84s infinite;"/><rect x="460.4" y="138.7" width="6.5" height="39.3" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.91s cubic-bezier(0.4, 0, 0.2, 1) -0.91s infinite;"/><rect x="473.2" y="135.5" width="6.5" height="42.5" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 0.95s cubic-bezier(0.4, 0, 0.2, 1) -0.98s infinite;"/><rect x="486.0" y="132.4" width="6.5" height="45.6" rx="2" fill="#C45A38" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.11s cubic-bezier(0.4, 0, 0.2, 1) -1.05s infinite;"/><rect x="498.8" y="132.0" width="6.5" height="46.0" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.27s cubic-bezier(0.4, 0, 0.2, 1) -1.12s infinite;"/><rect x="511.6" y="132.0" width="6.5" height="46.0" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.43s cubic-bezier(0.4, 0, 0.2, 1) -1.19s infinite;"/><rect x="524.4" y="132.0" width="6.5" height="46.0" rx="2" fill="#8C6D46" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.59s cubic-bezier(0.4, 0, 0.2, 1) -0.06s infinite;"/><rect x="537.2" y="132.0" width="6.5" height="46.0" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.75s cubic-bezier(0.4, 0, 0.2, 1) -0.13s infinite;"/><rect x="550.0" y="132.0" width="6.5" height="46.0" rx="2" fill="#C45A38" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.91s cubic-bezier(0.4, 0, 0.2, 1) -0.20s infinite;"/><rect x="562.8" y="133.4" width="6.5" height="44.6" rx="2" fill="#8C6D46" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 0.95s cubic-bezier(0.4, 0, 0.2, 1) -0.27s infinite;"/><rect x="575.6" y="136.4" width="6.5" height="41.6" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.11s cubic-bezier(0.4, 0, 0.2, 1) -0.34s infinite;"/><rect x="588.4" y="139.3" width="6.5" height="38.7" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.27s cubic-bezier(0.4, 0, 0.2, 1) -0.41s infinite;"/><rect x="601.2" y="141.8" width="6.5" height="36.2" rx="2" fill="#8C6D46" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.43s cubic-bezier(0.4, 0, 0.2, 1) -0.48s infinite;"/><rect x="614.0" y="143.5" width="6.5" height="34.5" rx="2" fill="#C45A38" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.59s cubic-bezier(0.4, 0, 0.2, 1) -0.55s infinite;"/><rect x="626.8" y="144.3" width="6.5" height="33.7" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.75s cubic-bezier(0.4, 0, 0.2, 1) -0.62s infinite;"/><rect x="639.6" y="144.2" width="6.5" height="33.8" rx="2" fill="#8C6D46" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.91s cubic-bezier(0.4, 0, 0.2, 1) -0.69s infinite;"/><rect x="652.4" y="143.5" width="6.5" height="34.5" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 0.95s cubic-bezier(0.4, 0, 0.2, 1) -0.76s infinite;"/><rect x="665.2" y="142.4" width="6.5" height="35.6" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.11s cubic-bezier(0.4, 0, 0.2, 1) -0.83s infinite;"/><rect x="678.0" y="141.5" width="6.5" height="36.5" rx="2" fill="#C45A38" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.27s cubic-bezier(0.4, 0, 0.2, 1) -0.90s infinite;"/><rect x="690.8" y="141.0" width="6.5" height="37.0" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.43s cubic-bezier(0.4, 0, 0.2, 1) -0.97s infinite;"/><rect x="703.6" y="141.3" width="6.5" height="36.7" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.59s cubic-bezier(0.4, 0, 0.2, 1) -1.04s infinite;"/><rect x="716.4" y="142.6" width="6.5" height="35.4" rx="2" fill="#8C6D46" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.75s cubic-bezier(0.4, 0, 0.2, 1) -1.11s infinite;"/><rect x="729.2" y="144.8" width="6.5" height="33.2" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.91s cubic-bezier(0.4, 0, 0.2, 1) -1.18s infinite;"/><rect x="742.0" y="147.8" width="6.5" height="30.2" rx="2" fill="#C45A38" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 0.95s cubic-bezier(0.4, 0, 0.2, 1) -0.05s infinite;"/><rect x="754.8" y="151.2" width="6.5" height="26.8" rx="2" fill="#8C6D46" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.11s cubic-bezier(0.4, 0, 0.2, 1) -0.12s infinite;"/><rect x="767.6" y="154.8" width="6.5" height="23.2" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.27s cubic-bezier(0.4, 0, 0.2, 1) -0.19s infinite;"/><rect x="780.4" y="158.2" width="6.5" height="19.8" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.43s cubic-bezier(0.4, 0, 0.2, 1) -0.26s infinite;"/><rect x="793.2" y="161.3" width="6.5" height="16.7" rx="2" fill="#8C6D46" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.59s cubic-bezier(0.4, 0, 0.2, 1) -0.33s infinite;"/><rect x="806.0" y="163.9" width="6.5" height="14.1" rx="2" fill="#C45A38" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.75s cubic-bezier(0.4, 0, 0.2, 1) -0.40s infinite;"/><rect x="818.8" y="165.9" width="6.5" height="12.1" rx="2" fill="#524E47" opacity="0.88" style="transform-box: fill-box; transform-origin: bottom; animation: barEq 1.91s cubic-bezier(0.4, 0, 0.2, 1) -0.47s infinite;"/>
+  <line x1="294" y1="181" x2="832" y2="181" stroke="#DAD4C8" stroke-width="0.9"/>
+
+  <!-- Animated Progress Scrubber -->
+  <text x="294" y="202" class="mono muted" font-size="10">00:08</text>
+  <rect x="338" y="196" width="410" height="3" rx="1.5" fill="#DAD4C8"/>
+  <rect x="338" y="196" width="160" height="3" rx="1.5" fill="#C45A38">
+    <animate attributeName="width" values="36;410;36" dur="16s" repeatCount="indefinite"/>
+  </rect>
+  <text x="832" y="202" text-anchor="end" class="mono muted" font-size="10">00:16 LOOP</text>
+
+  <!-- RIGHT: Tactile Screening Room & Interactive Synth CTA Button -->
+  <rect x="866" y="57" width="282" height="162" rx="10" fill="#F2EFE7" stroke="#C45A38" stroke-width="1.15"/>
+  <rect x="884" y="75" width="246" height="40" rx="6" fill="#C45A38"/>
+  <polygon points="906,88 906,102 918,95" fill="#FAF8F3"/>
+  <text x="930" y="99" class="mono" fill="#FAF8F3" font-size="11.5" font-weight="700" letter-spacing="1.4">PLAY WITH AUDIO ↗</text>
+
+  <text x="884" y="140" class="sans ink" font-size="13" font-weight="600">Enter Sonic Screening Room</text>
+  <text x="884" y="160" class="sans sec" font-size="12">Full 24fps Launch Film (.MP4) +</text>
+  <text x="884" y="177" class="sans sec" font-size="12">Interactive 4-Stem Tokyo DJ Mixer</text>
+  <text x="884" y="202" class="mono brass" font-size="9.5" letter-spacing="1.3">HYZENCIAGA.GITHUB.IO/HYZENCIAGA</text>
+</svg>

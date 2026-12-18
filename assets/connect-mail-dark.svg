@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 62" width="290" height="62">
+  <defs><style>
+    .serif { font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, 'Songti SC', 'Noto Serif CJK SC', Georgia, serif; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans', Arial, sans-serif; }
+    .mono { font-family: 'SF Mono', ui-monospace, 'JetBrains Mono', 'Menlo', 'Consolas', monospace; }
+    .ink { fill: #F2EFE9; }
+    .sec { fill: #A9A49B; }
+    .muted { fill: #6E6A62; }
+    .accent { fill: #D97757; }
+    .brass { fill: #C8A97E; }
+    .sage { fill: #7FA896; }
+    .caps { letter-spacing: 0.14em; text-transform: uppercase; }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.86); }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 320; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes dashFlowReverse {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 240; }
+    }
+    @keyframes slowBreath {
+      0%, 100% { opacity: 0.82; }
+      50% { opacity: 0.38; }
+    }
+    @keyframes scene1 {
+      0%, 30% { opacity: 1; transform: translateY(0px); }
+      33.33%, 96% { opacity: 0; transform: translateY(5px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes scene2 {
+      0%, 30% { opacity: 0; transform: translateY(5px); }
+      33.33%, 63.33% { opacity: 1; transform: translateY(0px); }
+      66.66%, 100% { opacity: 0; transform: translateY(5px); }
+    }
+    @keyframes scene3 {
+      0%, 63.33% { opacity: 0; transform: translateY(5px); }
+      66.66%, 96.66% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 0; transform: translateY(5px); }
+    }
+    @keyframes barEq {
+      0%, 100% { transform: scaleY(0.28); }
+      45% { transform: scaleY(1.0); }
+      72% { transform: scaleY(0.55); }
+    }
+    @keyframes scanSweep {
+      0% { transform: translateX(0px); opacity: 0; }
+      8% { opacity: 0.75; }
+      92% { opacity: 0.75; }
+      100% { transform: translateX(680px); opacity: 0; }
+    }
+    .beacon {
+      animation: pulseBeacon 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .flow-line {
+      stroke-dasharray: 8 14;
+      animation: dashFlow 9s linear infinite;
+    }
+    .flow-packet {
+      stroke-dasharray: 28 292;
+      animation: dashFlow 5.5s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+    .scene-a { animation: scene1 10.5s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    .scene-b { animation: scene2 10.5s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    .scene-c { animation: scene3 10.5s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    </style></defs>
+  <rect x="0.5" y="0.5" width="289" height="61" rx="10" fill="#0D0D0C" stroke="#272623" stroke-width="1"/>
+  <circle cx="24" cy="22" r="3.2" fill="#C8A97E"/>
+  <text x="35" y="25" class="mono muted" font-size="9.2" letter-spacing="1.5">DIRECT CORRESPONDENCE</text>
+  <text x="268" y="25" text-anchor="end" class="mono accent" font-size="10">↗</text>
+  <text x="22" y="46" class="serif ink" font-size="15.5">steve.xuhaixiang@icloud.com</text>
+</svg>

@@ -1,64 +1,37 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,2,2,30&height=250&section=header&text=Hyzenciaga&fontSize=80&fontColor=ffffff&fontAlign=50&fontAlignY=40&animation=fadeIn&desc=Building%20the%20Digital%20Future&descSize=20&descAlign=50&descAlignY=65" width="100%" />
-</div>
-
-<table align="center" border="0" cellpadding="0" cellspacing="0">
-  <tr>
-    <td width="60%" valign="center">
-      <h2>👋 Hello, World!</h2>
-      <p>
-        I'm <b>Steve Xu</b>, a developer focused on the intersection of <br/>
-        <b>Artificial Intelligence</b> and <b>User Experience</b>.
-      </p>
-      <p>
-        Currently, I am exploring how to make machines "think" <br/>
-        and interfaces "feel" natural.
-      </p>
-      <br/>
-      <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=20C20E&vCenter=true&multiline=true&width=435&height=60&lines=System.out.println(%22Hello%22)%3B;Training+Model...+99%25;Always+Shipping+Value." />
-    </td>
-    <td width="40%" align="center">
-      <img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="200px" />
-    </td>
-  </tr>
-</table>
-
-<div align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" />
-</div>
-
-<h3 align="center">🛠️ The Arsenal</h3>
-
 <p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=python,java,ts,react,vue,docker,linux,git,postgres,redis&perline=10&theme=dark" />
+  <a href="https://cdn.jsdelivr.net/gh/Hyzenciaga/Hyzenciaga@4f7883b8bb494a9b90627007b16caf45c8a5b993/art/Butterfly-Dream.mp4" title="Play Butterfly Dream · 夢蝶 (00:28, stereo)">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="art/nocturne-still.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="art/paper-still.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="art/nocturne.webp">
+      <img src="art/paper.webp" width="100%" alt="Butterfly Dream · 夢蝶 — an ultramarine butterfly dissolves into ink. Play the 28-second film with sound.">
+    </picture>
   </a>
 </p>
 
-<h3 align="center">💡 Daily Inspiration</h3>
 <p align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" />
+  <a href="https://cdn.jsdelivr.net/gh/Hyzenciaga/Hyzenciaga@4f7883b8bb494a9b90627007b16caf45c8a5b993/art/Butterfly-Dream.mp3" title="Listen to the original score">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="art/score-dark.svg">
+      <img src="art/score.svg" width="100%" alt="Listen to the original stereo score · 00:28">
+    </picture>
+  </a>
 </p>
 
-<!-- 优化后的 Connect & Footer 部分 -->
-<div align="center">
-  <br/>
-  
-  <a href="https://github.com/hyzenciaga" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-@hyzenciaga-000000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  </a>
-  &nbsp;
-  <a href="https://hexahaix.pages.dev/en/" target="_blank">
-    <img src="https://img.shields.io/badge/Website-hexahaix.dev-000000?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Website"/>
-  </a>
-  &nbsp;
-  <a href="mailto:steve.xuhaixiang@icloud.com">
-    <img src="https://img.shields.io/badge/Email-steve.xuhaixiang%40icloud.com-000000?style=for-the-badge&logo=icloud&logoColor=white" alt="Email"/>
-  </a>
+<details>
+<summary>Screening room · 放映室</summary>
 
-  <br/><br/>
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=hyzenciaga" alt="访客数量" />
-  <br/><br/>
+https://github.com/user-attachments/assets/70d73c1c-c45f-4982-92fa-0f5c29606d36
 
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,2,2,30&height=100&section=footer" width="100%" />
-</div>
+**夢蝶**　 *Butterfly Dream*　 ·　 932,884 particles　 ·　 672 frames　 ·　 24 fps
+
+[Film · MP4](art/Butterfly-Dream.mp4?raw=true)　 [Score · MP3](art/Butterfly-Dream.mp3?raw=true)
+
+</details>
+
+<details>
+<summary>GitHub activity · 活动记录</summary>
+
+[1 Jan – 17 Dec 2026](https://github.com/Hyzenciaga?tab=overview&from=2026-01-01&to=2026-12-17)　 ·　 **190** contributions　 ·　 **36** active days　 ·　 **35** on 10 June
+
+</details>

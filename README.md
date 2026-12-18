@@ -40,15 +40,15 @@ https://github.com/user-attachments/assets/70d73c1c-c45f-4982-92fa-0f5c29606d36
 <details>
 <summary>GitHub activity · 活动记录</summary>
 
-[1 Jan – 17 Dec 2026](https://github.com/Hyzenciaga?tab=overview&from=2026-01-01&to=2026-12-17) · One mark per contribution
+[1 Jan – 17 Dec 2026](https://github.com/Hyzenciaga?tab=overview&from=2026-01-01&to=2026-12-17) · **190**&nbsp;contributions
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/months-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="art/months-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="art/months-dark.svg">
-  <img width="100%" src="art/months.svg" alt="Public GitHub contributions by month through 17 December 2026. Jan 3, Feb 15, Mar 0, Apr 4, May 54, Jun 46, Jul 25, Aug 4, Sep 9, Oct 2, Nov 2, Dec 26.">
+  <img width="100%" src="art/months.svg" alt="One blue mark per public contribution in 2026. Jan 3, Feb 15, Mar 0, Apr 4, May 54, Jun 46, Jul 25, Aug 4, Sep 9, Oct 2, Nov 2, Dec 26 through the 17th.">
 </picture>
 
-**190** contributions · **36** active days · **35** on 10 June
+**36** active days · Peak of **35**&nbsp;on&nbsp;10&nbsp;June
 
 </details>

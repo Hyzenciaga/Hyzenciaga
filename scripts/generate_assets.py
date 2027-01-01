@@ -16,14 +16,12 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 SNAPSHOT_PATH = ROOT / "scripts" / "telemetry_snapshot.json"
 
-FONT_SERIF = "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
 FONT_MONO = "'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace"
 
 THEMES = {
     "dark": {
         "ink": "#EEF2F8",
         "sec": "#9BA4B4",
-        "muted": "#626C7C",
         "glass_top": "#1E2634",
         "glass_bot": "#131822",
         "glass_op_top": "0.72",
@@ -41,7 +39,6 @@ THEMES = {
     "light": {
         "ink": "#12151C",
         "sec": "#525B6B",
-        "muted": "#8A93A4",
         "glass_top": "#F8FAFE",
         "glass_bot": "#EDF2F9",
         "glass_op_top": "0.88",
@@ -61,8 +58,8 @@ THEMES = {
 
 def smooth_sparkline_path(values: list[int], x0: float, width: float, y_base: float, height: float) -> tuple[str, float, float]:
     if not values:
-        values = [0, 1, 0]
-    # Group 53 weeks into 26 smooth bi-weekly nodes for calm minimalist horizon curve
+        raise ValueError("GitHub returned an empty contribution calendar")
+    # Group the contribution calendar into two-week intervals.
     binned = []
     for i in range(0, len(values), 2):
         binned.append(sum(values[i : i + 2]))
@@ -90,23 +87,20 @@ def smooth_sparkline_path(values: list[int], x0: float, width: float, y_base: fl
 
 
 def generate_pulse(t: dict, snap: dict) -> str:
-    # Wide 1080 canvas with massive transparent side margins (capsule floats at x=170..910, width=740, height=62)
-    W, H = 1080, 112
-    cx0, cy0, cw, ch = 170, 25, 740, 62
-    r = 31
+    W, H = 520, 84
+    cx0, cy0, cw, ch = 9, 17, 502, 50
+    r = ch // 2
 
-    weekly_sums = [sum(w) for w in snap.get("weeks", [])]
-    spark_d, tip_x, tip_y = smooth_sparkline_path(weekly_sums, 456.0, 148.0, 68.0, 24.0)
-    signals = snap.get("total_contributions", 190)
-    visitors = snap.get("visitors", 126)
+    weekly_sums = [sum(w) for w in snap["weeks"]]
+    spark_d, tip_x, tip_y = smooth_sparkline_path(weekly_sums, 264, 76, 52, 20)
+    contributions = snap["total_contributions"]
 
-    # 16 ultra-thin breathing sound filaments (left zone x=204..300)
     bars = []
     for i in range(16):
-        bx = 206.0 + i * 5.6
+        bx = 32 + i * 4
         env = 0.35 + 0.65 * math.sin(math.pi * (i + 0.5) / 16.0) ** 1.4
         bh = 8.0 + 18.0 * env
-        by = 56.0 - bh * 0.5
+        by = H / 2 - bh * 0.5
         dur = 1.1 + (i % 5) * 0.22
         delay = (i * 0.09) % 1.1
         col = t["dot"] if i in (5, 9) else t["ink"]
@@ -121,8 +115,12 @@ def generate_pulse(t: dict, snap: dict) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   <defs>
     <style>
-      .mono {{ font-family: {FONT_MONO}; }}
-      .serif {{ font-family: {FONT_SERIF}; }}
+      .mono {{ font-family: {FONT_MONO}; font-size: 11.5px; letter-spacing: 0.5px; }}
+      @media (max-width: 440px) {{
+        .mono {{ font-size: 17px; letter-spacing: 0; }}
+        .detail {{ display: none; }}
+        .activity {{ transform: translateX(-52px); }}
+      }}
       @keyframes wave {{
         0%, 100% {{ transform: scaleY(0.35); opacity: 0.42; }}
         50% {{ transform: scaleY(1.0); opacity: 0.92; }}
@@ -157,7 +155,7 @@ def generate_pulse(t: dict, snap: dict) -> str:
     </clipPath>
   </defs>
 
-  <!-- Floating Liquid Glass Capsule (vast transparent margins on left & right) -->
+  <!-- Liquid glass -->
   <g filter="url(#softDrop)">
     <rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" rx="{r}" fill="url(#glassBody)"/>
   </g>
@@ -168,28 +166,20 @@ def generate_pulse(t: dict, snap: dict) -> str:
   </g>
   <rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" rx="{r}" fill="none" stroke="url(#fresnelRim)" stroke-width="1.15"/>
 
-  <!-- ZONE 1: Ambient Sound Filaments -->
   {"".join(bars)}
-  <text x="308" y="60" class="mono" fill="{t['ink']}" font-size="10.5" letter-spacing="1.6">120 bpm · sound ↗</text>
-
-  <line x1="432" y1="40" x2="432" y2="72" stroke="{t['divider']}" stroke-width="0.9"/>
-
-  <!-- ZONE 2: Minimalist Activity Horizon Curve -->
-  <path d="{spark_d}" fill="none" stroke="{t['curve']}" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
-  <circle cx="{tip_x:.1f}" cy="{tip_y:.1f}" r="2.8" fill="{t['dot']}" style="animation:breathe 3s ease-in-out infinite;"/>
-  <text x="618" y="60" class="mono" fill="{t['sec']}" font-size="10.5" letter-spacing="1.4">{signals} signals</text>
-
-  <line x1="714" y1="40" x2="714" y2="72" stroke="{t['divider']}" stroke-width="0.9"/>
-
-  <!-- ZONE 3: Quiet Coordinates & Live Synced Observers -->
-  <text x="806" y="60" text-anchor="middle" class="mono" fill="{t['muted']}" font-size="10.2" letter-spacing="1.5">{visitors} views · 35.67°N</text>
+  <text x="106" y="46" class="mono" fill="{t['ink']}">120 bpm<tspan class="detail"> · sound ↗</tspan></text>
+  <g class="activity">
+    <line x1="244" y1="29" x2="244" y2="55" stroke="{t['divider']}"/>
+    <path d="{spark_d}" fill="none" stroke="{t['curve']}" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+    <circle cx="{tip_x:.1f}" cy="{tip_y:.1f}" r="2.8" fill="{t['dot']}" style="animation:breathe 3s ease-in-out infinite;"/>
+    <text x="354" y="46" class="mono" fill="{t['sec']}">{contributions} contributions</text>
+  </g>
 </svg>
 """
 
 
-def generate_pill(t: dict, label: str, width: int = 248) -> str:
-    W, H = width, 56
-    px, py, pw, ph = 8, 8, width - 16, 40
+def generate_pill(t: dict, label: str, width: int) -> str:
+    W, H = width, 24
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   <defs>
     <style>
@@ -205,9 +195,9 @@ def generate_pill(t: dict, label: str, width: int = 248) -> str:
       <stop offset="100%" stop-color="{t['rim_low']}" stop-opacity="0.50"/>
     </linearGradient>
   </defs>
-  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="20" fill="url(#pBody)" stroke="url(#pRim)" stroke-width="1.05"/>
-  <path d="M {px + 18} {py + 1.2} L {px + pw - 18} {py + 1.2}" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="{t['rim_hi_op']}" stroke-linecap="round"/>
-  <text x="{W / 2:.1f}" y="32" text-anchor="middle" class="mono" fill="{t['ink']}" font-size="10.5" letter-spacing="1.2">{escape(label)}</text>
+  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="11.5" fill="url(#pBody)" stroke="url(#pRim)"/>
+  <path d="M 12 1.5 H {W - 12}" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="{t['rim_hi_op']}"/>
+  <text x="{W / 2:.1f}" y="16" text-anchor="middle" class="mono" fill="{t['ink']}" font-size="11" letter-spacing="0.4">{escape(label)}</text>
 </svg>
 """
 
@@ -215,16 +205,18 @@ def generate_pill(t: dict, label: str, width: int = 248) -> str:
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     snap = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
-    if "visitors" not in snap:
-        snap["visitors"] = 126
-
     for mode, t in THEMES.items():
         (ASSETS / f"pulse-{mode}.svg").write_text(generate_pulse(t, snap), encoding="utf-8")
-        (ASSETS / f"link-web-{mode}.svg").write_text(generate_pill(t, "hexahaix.pages.dev ↗", 224), encoding="utf-8")
-        (ASSETS / f"link-mail-{mode}.svg").write_text(generate_pill(t, "steve.xuhaixiang@icloud.com", 266), encoding="utf-8")
-        (ASSETS / f"link-play-{mode}.svg").write_text(generate_pill(t, "interactive glass ↗", 214), encoding="utf-8")
+        for name, label, width in (
+            ("mail", "steve.xuhaixiang@icloud.com", 222),
+            ("mail-compact", "email ↗", 67),
+            ("play", "interactive glass ↗", 164),
+            ("play-compact", "play ↗", 60),
+        ):
+            pill = generate_pill(t, label, width)
+            (ASSETS / f"link-{name}-{mode}.svg").write_text(pill, encoding="utf-8")
 
-    print("Generated 8 minimalist Liquid Glass SVGs in", ASSETS)
+    print("Generated profile SVGs in", ASSETS)
 
 
 if __name__ == "__main__":

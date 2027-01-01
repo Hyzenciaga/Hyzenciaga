@@ -20,86 +20,30 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Sync live signals & visitor count into Liquid Glass capsule
+      - name: Read the GitHub contribution calendar
         env:
-          GH_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           GH_USER: ${{ github.repository_owner }}
         run: |
-          python3 - << 'PY'
-          import json, os, re, urllib.request
-          from datetime import datetime, timezone, timedelta
-
-          token = os.environ["GH_TOKEN"]
-          user = os.environ["GH_USER"]
-          query = """
-          query($login: String!) {
-            user(login: $login) {
-              createdAt
-              contributionsCollection {
-                totalCommitContributions
-                totalPullRequestContributions
-                restrictedContributionsCount
-                contributionCalendar {
-                  totalContributions
-                  weeks {
-                    contributionDays { contributionCount }
+          set -eo pipefail
+          gh api graphql -f login="$GH_USER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    totalContributions
+                    weeks { contributionDays { contributionCount } }
                   }
                 }
               }
-            }
-          }
-          """
-          req = urllib.request.Request(
-              "https://api.github.com/graphql",
-              data=json.dumps({"query": query, "variables": {"login": user}}).encode(),
-              headers={
-                  "Authorization": f"Bearer {token}",
-                  "Content-Type": "application/json",
-                  "User-Agent": "hyzenciaga-glass-sync",
-              },
-          )
-          with urllib.request.urlopen(req, timeout=30) as resp:
-              payload = json.loads(resp.read().decode())
-
-          u = payload["data"]["user"]
-          cc = u["contributionsCollection"]
-          cal = cc["contributionCalendar"]
-
-          snap_path = "scripts/telemetry_snapshot.json"
-          prev = json.load(open(snap_path)) if os.path.exists(snap_path) else {}
-          visitors = prev.get("visitors", 126)
-          try:
-              h_req = urllib.request.Request(
-                  f"https://hits.sh/github.com/{user}/{user}.svg?extraCount=124",
-                  headers={"User-Agent": "Mozilla/5.0"},
-              )
-              with urllib.request.urlopen(h_req, timeout=15) as hr:
-                  svg_txt = hr.read().decode("utf-8", errors="ignore")
-                  m = re.search(r'aria-label="[^"]*:\s*([0-9]+)"', svg_txt)
-                  if m:
-                      visitors = max(visitors, int(m.group(1)))
-          except Exception:
-              pass
-
-          jst = timezone(timedelta(hours=9))
-          snap = {
-              "updated_at": datetime.now(jst).isoformat(timespec="seconds"),
-              "total_contributions": cal["totalContributions"],
-              "commits": cc["totalCommitContributions"],
-              "prs": cc["totalPullRequestContributions"],
-              "private_runs": max(cc.get("restrictedContributionsCount", 0), prev.get("private_runs", 0)),
-              "visitors": visitors,
-              "since": u["createdAt"][:7].replace("-", "."),
-              "weeks": [[d["contributionCount"] for d in w["contributionDays"]] for w in cal["weeks"]],
-          }
-          with open(snap_path, "w") as fp:
-              json.dump(snap, fp, indent=2)
-          PY
+            }' --jq '.data.user.contributionsCollection.contributionCalendar |
+              {total_contributions: .totalContributions, weeks: [.weeks[].contributionDays | map(.contributionCount)]}' |
+            python3 -m json.tool --indent 2 > scripts/telemetry_snapshot.json
           python3 scripts/generate_assets.py
 
       - name: Commit updated Liquid Glass SVGs
         run: |
-          if [[ -n "$(git status --porcelain assets/ scripts/telemetry_snapshot.json)" ]]; then
+          if ! git diff --quiet -- assets/pulse-*.svg scripts/telemetry_snapshot.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add assets/pulse-dark.svg assets/pulse-light.svg scripts/telemetry_snapshot.json

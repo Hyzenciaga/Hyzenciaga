@@ -1,39 +1,6 @@
 {
-  "updated_at": "2026-12-18T20:41:00+09:00",
-  "total_contributions": 190,
-  "commits": 117,
-  "prs": 14,
-  "private_runs": 53,
-  "public_repos": 6,
-  "since": "2021.08",
-  "languages": {
-    "Shell": 3402,
-    "Python": 361172,
-    "CSS": 71180,
-    "Astro": 63361,
-    "TypeScript": 335734,
-    "JavaScript": 1945,
-    "HTML": 1287
-  },
+  "total_contributions": 201,
   "weeks": [
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     [
       0,
       0,
@@ -490,7 +457,25 @@
       3,
       0,
       6,
+      0,
       0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      0,
+      8
     ]
   ]
 }

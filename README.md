@@ -11,19 +11,17 @@
 </p>
 
 <p align="center">
-  <img alt="Profile views" src="https://visitor-badge.laobi.icu/badge?page_id=hyzenciaga&amp;left_text=views&amp;left_color=%23233043&amp;right_color=%23265065&amp;radius=10" height="24">
+  <img alt="Profile views" src="https://visitor-badge.laobi.icu/badge?page_id=hyzenciaga&amp;left_text=views&amp;left_color=%23233043&amp;right_color=%23265065&amp;radius=10&amp;height=24" height="24">
   &nbsp;
   <a href="mailto:steve.xuhaixiang@icloud.com" title="steve.xuhaixiang@icloud.com"><picture>
     <source media="(max-width: 899px) and (prefers-color-scheme: dark)" srcset="./assets/link-mail-compact-dark.svg">
     <source media="(max-width: 899px)" srcset="./assets/link-mail-compact-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/link-mail-dark.svg">
-    <img alt="steve.xuhaixiang@icloud.com" src="./assets/link-mail-light.svg" height="24">
-  </picture></a>
+    <img alt="steve.xuhaixiang@icloud.com" src="./assets/link-mail-light.svg" height="24"></picture></a>
   &nbsp;
   <a href="https://hyzenciaga.github.io/Hyzenciaga/" title="Interactive glass"><picture>
     <source media="(max-width: 899px) and (prefers-color-scheme: dark)" srcset="./assets/link-play-compact-dark.svg">
     <source media="(max-width: 899px)" srcset="./assets/link-play-compact-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/link-play-dark.svg">
-    <img alt="Interactive glass" src="./assets/link-play-light.svg" height="24">
-  </picture></a>
+    <img alt="Interactive glass" src="./assets/link-play-light.svg" height="24"></picture></a>
 </p>

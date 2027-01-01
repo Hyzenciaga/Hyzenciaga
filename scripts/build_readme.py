@@ -9,7 +9,7 @@ EMAIL = "steve.xuhaixiang@icloud.com"
 # Keep the existing profile counter. Only the README should request this badge.
 VIEWS = (
     "https://visitor-badge.laobi.icu/badge?page_id=hyzenciaga"
-    "&amp;left_text=views&amp;left_color=%23233043&amp;right_color=%23265065&amp;radius=10"
+    "&amp;left_text=views&amp;left_color=%23233043&amp;right_color=%23265065&amp;radius=10&amp;height=24"
 )
 
 
@@ -19,8 +19,7 @@ def contact(name: str, href: str, label: str) -> str:
     <source media="(max-width: 899px) and (prefers-color-scheme: dark)" srcset="{asset}-compact-dark.svg">
     <source media="(max-width: 899px)" srcset="{asset}-compact-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="{asset}-dark.svg">
-    <img alt="{label}" src="{asset}-light.svg" height="24">
-  </picture></a>"""
+    <img alt="{label}" src="{asset}-light.svg" height="24"></picture></a>"""
 
 
 README = f"""<p align="center">

@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """Build the theme-aware profile README for @Hyzenciaga."""
 
+from html import escape
 from pathlib import Path
+
+from update_snapshot import COUNTER, READ_ONLY
 
 ROOT = Path(__file__).resolve().parent.parent
 GLASS = "https://hyzenciaga.github.io/Hyzenciaga/"
 EMAIL = "steve.xuhaixiang@icloud.com"
-# Keep the existing profile counter. Only the README should request this badge.
-VIEWS = (
-    "https://visitor-badge.laobi.icu/badge?page_id=hyzenciaga"
-    "&amp;left_text=views&amp;left_color=%23233043&amp;right_color=%23265065&amp;radius=10&amp;height=24"
-)
 
 
 def contact(name: str, href: str, label: str) -> str:
@@ -35,10 +33,11 @@ README = f"""<p align="center">
 </p>
 
 <p align="center">
-  <img alt="Profile views" src="{VIEWS}" height="24">
-  &nbsp;
-  {contact("mail", f"mailto:{EMAIL}", EMAIL)}
-  &nbsp;
+  <!-- One request records the view. The glass SVG shows the hourly snapshot. -->
+  {contact("mail", f"mailto:{EMAIL}", EMAIL)}&nbsp;
+  <a href="{escape(READ_ONLY)}" title="Check the latest view count"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/views-dark.svg">
+    <img alt="Profile views" src="./assets/views-light.svg" height="24"></picture><img alt="" src="{escape(COUNTER)}" width="0" height="0"></a>&nbsp;
   {contact("play", GLASS, "Interactive glass")}
 </p>
 """

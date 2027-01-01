@@ -2,7 +2,7 @@ name: Refresh Liquid Glass Telemetry
 
 on:
   schedule:
-    - cron: "15 18 * * *" # Daily 03:15 JST
+    - cron: "15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Read the GitHub contribution calendar
+      - name: Sync contributions and profile views without counting this run
         env:
           GH_TOKEN: ${{ github.token }}
           GH_USER: ${{ github.repository_owner }}
@@ -38,15 +38,15 @@ jobs:
               }
             }' --jq '.data.user.contributionsCollection.contributionCalendar |
               {total_contributions: .totalContributions, weeks: [.weeks[].contributionDays | map(.contributionCount)]}' |
-            python3 -m json.tool --indent 2 > scripts/telemetry_snapshot.json
+            python3 scripts/update_snapshot.py
           python3 scripts/generate_assets.py
 
       - name: Commit updated Liquid Glass SVGs
         run: |
-          if ! git diff --quiet -- assets/pulse-*.svg scripts/telemetry_snapshot.json; then
+          git add assets/pulse-*.svg assets/views-*.svg scripts/telemetry_snapshot.json
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/pulse-dark.svg assets/pulse-light.svg scripts/telemetry_snapshot.json
-            git commit -m "chore(pulse): sync daily liquid glass telemetry [skip ci]"
+            git commit -m "chore(profile): refresh contributions and views [skip ci]"
             git push
           fi

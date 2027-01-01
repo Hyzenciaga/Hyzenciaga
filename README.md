@@ -11,14 +11,15 @@
 </p>
 
 <p align="center">
-  <img alt="Profile views" src="https://visitor-badge.laobi.icu/badge?page_id=hyzenciaga&amp;left_text=views&amp;left_color=%23233043&amp;right_color=%23265065&amp;radius=10&amp;height=24" height="24">
-  &nbsp;
+  <!-- One request records the view. The glass SVG shows the hourly snapshot. -->
   <a href="mailto:steve.xuhaixiang@icloud.com" title="steve.xuhaixiang@icloud.com"><picture>
     <source media="(max-width: 899px) and (prefers-color-scheme: dark)" srcset="./assets/link-mail-compact-dark.svg">
     <source media="(max-width: 899px)" srcset="./assets/link-mail-compact-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/link-mail-dark.svg">
-    <img alt="steve.xuhaixiang@icloud.com" src="./assets/link-mail-light.svg" height="24"></picture></a>
-  &nbsp;
+    <img alt="steve.xuhaixiang@icloud.com" src="./assets/link-mail-light.svg" height="24"></picture></a>&nbsp;
+  <a href="https://visitor-badge.laobi.icu/badge?page_id=hyzenciaga&amp;left_text=views&amp;query_only=true" title="Check the latest view count"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/views-dark.svg">
+    <img alt="Profile views" src="./assets/views-light.svg" height="24"></picture><img alt="" src="https://visitor-badge.laobi.icu/badge?page_id=hyzenciaga&amp;left_text=views" width="0" height="0"></a>&nbsp;
   <a href="https://hyzenciaga.github.io/Hyzenciaga/" title="Interactive glass"><picture>
     <source media="(max-width: 899px) and (prefers-color-scheme: dark)" srcset="./assets/link-play-compact-dark.svg">
     <source media="(max-width: 899px)" srcset="./assets/link-play-compact-light.svg">

@@ -197,7 +197,7 @@ def generate_pill(t: dict, label: str, width: int) -> str:
   </defs>
   <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="11.5" fill="url(#pBody)" stroke="url(#pRim)"/>
   <path d="M 12 1.5 H {W - 12}" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="{t['rim_hi_op']}"/>
-  <text x="{W / 2:.1f}" y="16" text-anchor="middle" class="mono" fill="{t['ink']}" font-size="11" letter-spacing="0.4">{escape(label)}</text>
+  <text x="{W / 2:.1f}" y="16" text-anchor="middle" class="mono" fill="{t['ink']}" font-size="11" letter-spacing="0.1">{escape(label)}</text>
 </svg>
 """
 
@@ -207,11 +207,14 @@ def main() -> None:
     snap = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
     for mode, t in THEMES.items():
         (ASSETS / f"pulse-{mode}.svg").write_text(generate_pulse(t, snap), encoding="utf-8")
+        views = generate_pill(t, f"{snap['views']} views", 86)
+        (ASSETS / f"views-{mode}.svg").write_text(views, encoding="utf-8")
+        # Identical side widths keep the counter on the centerline in both layouts.
         for name, label, width in (
-            ("mail", "steve.xuhaixiang@icloud.com", 222),
-            ("mail-compact", "email ↗", 67),
-            ("play", "interactive glass ↗", 164),
-            ("play-compact", "play ↗", 60),
+            ("mail", "steve.xuhaixiang@icloud.com", 200),
+            ("mail-compact", "email ↗", 65),
+            ("play", "interactive glass ↗", 200),
+            ("play-compact", "play ↗", 65),
         ):
             pill = generate_pill(t, label, width)
             (ASSETS / f"link-{name}-{mode}.svg").write_text(pill, encoding="utf-8")

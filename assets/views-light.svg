@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 24" width="86" height="24">
+  <defs>
+    <style>
+      .mono { font-family: 'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace; }
+    </style>
+    <linearGradient id="pBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFE" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#EDF2F9" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="pRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#38BDF8" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.50"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="85" height="23" rx="11.5" fill="url(#pBody)" stroke="url(#pRim)"/>
+  <path d="M 12 1.5 H 74" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.95"/>
+  <text x="43.0" y="16" text-anchor="middle" class="mono" fill="#12151C" font-size="11" letter-spacing="0.1">170 views</text>
+</svg>
